@@ -1,0 +1,25 @@
+# Demo workflow for scanner tests. Manual start only; no account behind it.
+name: Demo deploy
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  deploy-open:
+    if: false
+    runs-on: ubuntu-latest
+    environment: demo-open
+    steps:
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-region: us-east-1
+          role-to-assume: arn:aws:iam::000000000000:role/demo
+  deploy-gated:
+    if: false
+    runs-on: ubuntu-latest
+    environment: demo-gated
+    steps:
+      - uses: azure/login@v2
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
